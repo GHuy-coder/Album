@@ -3,32 +3,19 @@ from guizero import App, Text, Box, Picture
 app = App("sưu tầm", width=900, height=750)
 box_text = Box(app, width=700, height=65)
 text = Text(box_text, "Bộ ảnh sưu tầm",size=28)
-box = Box(app,width=750, height=700, layout="grid")
-box1 = Box(box,width=250,height=200,grid=[0,0])
-pic_1= Picture(box1, image="don-cute.png",width=230,height=180)
-chu1 = Text(box1, "Hình 1", size= 14)
-box2 = Box(box,width=250,height=200,grid=[0,1])
-pic_2= Picture(box2, image="don like.png", width=230,height=180)
-chu2 = Text(box2, "Hình 4", size= 14)
-box3 = Box(box,width=250,height=200,grid=[0,2])
-pic_3= Picture(box3, image="Ishmael.jpg", width=230,height=180)
-chu3 = Text(box3, "Hình 7", size= 14)
-box4 = Box(box,width=250,height=200,grid=[1,0])
-pic_4= Picture(box4, image="lolang.gif", width=230,height=180)
-chu4 = Text(box4, "Hình 2", size= 14)
-box5 = Box(box,width=250,height=200,grid=[1,1])
-pic_5= Picture(box5, image="PunishingBird.png", width=230,height=180)
-chu5 = Text(box5, "Hình 5", size= 14)
-box6 = Box(box,width=250,height=200,grid=[1,2])
-pic_6= Picture(box6, image="mad.png", width=230,height=180)
-chu6 = Text(box6, "Hình 8", size= 14)
-box7 = Box(box,width=250,height=200,grid=[2,0])
-pic_7= Picture(box7, image="my limit.jpg", width=230,height=180)
-chu7 = Text(box7, "Hình 3", size= 14)
-box8 = Box(box,width=250,height=200,grid=[2,1])
-pic_8= Picture(box8, image="ricardo.jpg", width=230,height=180)
-chu8 = Text(box8, "Hình 6", size= 14)
-box9 = Box(box,width=250,height=200,grid=[2,2])
-pic_9= Picture(box9, image="yi-sang-thinking.gif", width=230,height=180)
-chu9 = Text(box9, "Hình 9", size= 14)
+bigbox = Box(app ,width=750, height=700, layout="grid")
+pic = ["1.png", "2.png", "3.png", "4.jpg", "5.png", "6.jpg", "7.jpg", "8.png", "9.gif"]
+vitri = [[0,0], [0,1], [0,2], [1,0], [1,1], [1,2], [2,0], [2,1], [2,2]]
+n = 0
+cot = 0
+hang = 0
+for _ in pic:
+    n +=1
+    box = Box(bigbox, width=240,height=210, grid=[cot, hang], border=True)
+    Picture(box, image=_, width=220,height=170)
+    Text(box, f"Hình {n}", size=14)
+    cot += 1
+    if cot >= 3:
+        cot = 0
+        hang += 1
 app.display()
